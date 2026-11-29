@@ -1,0 +1,15 @@
+# For NVIDIA CUDA, install PyTorch and torchvision first as described in the README.
+torch==2.8.0
+torchvision==0.23.0
+diffusers==0.30.3
+transformers==4.44.2
+accelerate==1.15.0
+safetensors==0.8.0
+huggingface_hub==0.34.4
+insightface==2.1
+onnxruntime-gpu==1.23.2
+facexlib==0.3.0
+numpy==1.26.4
+opencv-python==4.11.0.86
+Pillow==12.3.0
+einops==0.8.2
