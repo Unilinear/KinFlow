@@ -19,7 +19,6 @@ from .model import KinshipFlowNet, sample_child_embeddings
 
 RELEASE_URL = 'https://github.com/Unilinear/KinFlow/releases/download/v1.0.0'
 WEIGHTS = {
-    'fp16': '5a6f2ba0626800c99f5aedaf72c476eb807d53c5ca7cb8ca85e6659cb836511c',
     'fp32': 'f44a62fc44996837cc8f7b0dc478c9d58e19072ddbe2e32fa1632c76b1c3ff4a',
 }
 NEGATIVE_PROMPT = (
@@ -30,7 +29,7 @@ NEGATIVE_PROMPT = (
 )
 
 
-def download_checkpoint(precision='fp16', directory='weights', *, local_files_only=False):
+def download_checkpoint(precision='fp32', directory='weights', *, local_files_only=False):
     """Resolve and verify a KinFlow release asset, downloading it if needed."""
     expected = WEIGHTS[precision]
     path = Path(directory) / f'kinflow_{precision}.safetensors'

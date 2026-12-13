@@ -20,11 +20,10 @@ No changes to Diffusers are required. If InsightFace only reports a CPU provider
 
 ## Pretrained weights
 
-The default command downloads `kinflow_fp16.safetensors` to `./weights/` and verifies its SHA-256 checksum. You can instead fetch an asset manually from [v1.0.0](https://github.com/Unilinear/KinFlow/releases/tag/v1.0.0) and pass `--checkpoint /path/to/file`. A pure PyTorch `.pt` state dictionary is also accepted. Both release files use FP32 arithmetic for flow sampling.
+The default command downloads `kinflow_fp32.safetensors` to `./weights/` and verifies its SHA-256 checksum. You can also fetch the weights manually from [v1.0.0](https://github.com/Unilinear/KinFlow/releases/tag/v1.0.0) and pass `--checkpoint /path/to/file`. A pure PyTorch `.pt` state dictionary is also accepted.
 
 | Asset | Size (bytes) | SHA-256 |
 | --- | ---: | --- |
-| [kinflow_fp16.safetensors](https://github.com/Unilinear/KinFlow/releases/download/v1.0.0/kinflow_fp16.safetensors) | 15,783,112 (15.8 MB) | `5a6f2ba0626800c99f5aedaf72c476eb807d53c5ca7cb8ca85e6659cb836511c` |
 | [kinflow_fp32.safetensors](https://github.com/Unilinear/KinFlow/releases/download/v1.0.0/kinflow_fp32.safetensors) | 31,561,960 (31.6 MB) | `f44a62fc44996837cc8f7b0dc478c9d58e19072ddbe2e32fa1632c76b1c3ff4a` |
 
 On first use, KinFlow downloads the frozen [SDXL base](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0), [SDXL-Lightning four-step UNet](https://huggingface.co/ByteDance/SDXL-Lightning), [PuLID v1](https://huggingface.co/guozinan/PuLID), [EVA02-CLIP-L-14-336](https://huggingface.co/QuanSun/EVA-CLIP) and [InsightFace antelopev2](https://huggingface.co/DIAMONIK7777/antelopev2) through the Hugging Face Hub. Face alignment and parsing weights come from facexlib's releases and are cached under `$HF_HOME/kinflow/facexlib` (normally `~/.cache/huggingface/kinflow/facexlib`). Once all files are cached, pass `--local-files-only` or set `HF_HUB_OFFLINE=1`. If you run from another directory, pass `--checkpoint` to reuse your existing KinFlow weights.
@@ -38,7 +37,7 @@ Use one clear, front-facing face per input image.
 python demo.py --father father.jpg --mother mother.jpg --gender female --ages 10 --num_samples 1
 
 # Four sibling portraits plus a labeled contact sheet
-python demo.py --father father.jpg --mother mother.jpg --checkpoint weights/kinflow_fp16.safetensors --output_dir outputs --num_samples 4 --save_grid
+python demo.py --father father.jpg --mother mother.jpg --checkpoint weights/kinflow_fp32.safetensors --output_dir outputs --num_samples 4 --save_grid
 
 # Adjust identity diversity and family guidance
 python demo.py --father father.jpg --mother mother.jpg --sigma 0.9 --cfg_scale 0.9 --save_grid

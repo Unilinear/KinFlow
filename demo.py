@@ -40,7 +40,7 @@ def main():
     parser.add_argument('--father', required=True, type=Path, help='Father portrait')
     parser.add_argument('--mother', required=True, type=Path, help='Mother portrait')
     parser.add_argument('--output_dir', type=Path, default=Path('outputs'), help='Output directory')
-    parser.add_argument('--checkpoint', type=Path, help='Local weights; otherwise download the FP16 release')
+    parser.add_argument('--checkpoint', type=Path, help='Local weights; otherwise download the pretrained release')
     parser.add_argument('--local-files-only', action='store_true', help='Use cached model files without network access')
     parser.add_argument('--gender', choices=('male', 'female', 'both'), default='both', help='Portrait prompts')
     parser.add_argument('--ages', nargs='+', type=positive_int, default=[3, 10, 18, 28], help='Ages to cycle through')
